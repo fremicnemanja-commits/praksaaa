@@ -1,0 +1,178 @@
+:root {
+  --pozadina: #eaf0f2;
+  --panel: #ffffff;
+  --tekst: #14303b;
+  --tiho: #536b75;
+  --ivica: #c9d6db;
+  --plava: #0b5a75;
+  --plava-tamna: #08465b;
+  --plava-svetla: #e0eff4;
+  --ruta: #c2410c;
+  --greska: #a11a1a;
+  --greska-pozadina: #fdecec;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--pozadina);
+  color: var(--tekst);
+  font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.5rem; line-height: 1.2; }
+h2 { font-size: 1.15rem; margin-bottom: 12px; }
+a { color: var(--plava); }
+
+.zaglavlje { background: var(--plava-tamna); color: #fff; padding: 16px; }
+.zaglavlje p { color: #cfe3ea; }
+
+.raspored {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.panel, .mapa-okvir {
+  background: var(--panel);
+  border: 1px solid var(--ivica);
+  border-radius: 10px;
+}
+.panel { padding: 16px; }
+.mapa-okvir { overflow: hidden; }
+#mapa { height: 45vh; min-height: 260px; z-index: 0; }
+.mapa-okvir .poruka { margin: 8px; }
+
+.bocno { display: grid; gap: 16px; align-content: start; min-width: 0; }
+
+/* Forma */
+label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+input, button { font: inherit; min-height: 44px; border-radius: 7px; }
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #8299a3;
+  background: #fff;
+  color: inherit;
+}
+input[aria-invalid="true"] { border-color: var(--greska); }
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--ivica);
+  background: #fff;
+  color: var(--plava-tamna);
+  cursor: pointer;
+}
+button:hover { background: var(--plava-svetla); }
+button.glavno { background: var(--plava); border-color: var(--plava); color: #fff; font-weight: 600; }
+button.glavno:hover { background: var(--plava-tamna); }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #f0a35e; outline-offset: 2px; }
+
+.red { display: flex; gap: 8px; }
+.red input { flex: 1; }
+#forma-boravak { margin-top: 14px; }
+.datumi { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+
+.rezultati { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.rezultati button { width: 100%; text-align: left; line-height: 1.35; }
+.rezultati small { display: block; color: var(--tiho); }
+.izabrano { padding: 8px 12px; margin-bottom: 12px; background: var(--plava-svetla); border-radius: 7px; overflow-wrap: anywhere; }
+
+/* Poruke */
+.tiho { color: var(--tiho); }
+.poruka { padding: 10px 12px; margin: 8px 0; border-radius: 7px; background: var(--plava-svetla); }
+.poruka.greska { background: var(--greska-pozadina); color: var(--greska); }
+.poruka button { display: block; margin-top: 8px; }
+.poruka.ucitavanje::before {
+  content: "";
+  display: inline-block;
+  width: 1em; height: 1em;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 2px solid var(--plava);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: okret .8s linear infinite;
+}
+@keyframes okret { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .poruka.ucitavanje::before { animation: none; } }
+
+/* Lista: isprekidana linija ponavlja rutu sa mape */
+.lista { list-style: none; margin: 0; padding: 0; }
+.kartica { position: relative; padding: 0 0 14px 44px; }
+.kartica:last-child { padding-bottom: 0; }
+.kartica:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 14px; top: 34px; bottom: -4px;
+  border-left: 3px dashed var(--ruta);
+}
+.broj {
+  display: grid;
+  place-items: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--ruta);
+  color: #fff;
+  font-weight: 700;
+  font-size: .9rem;
+}
+.kartica .broj { position: absolute; left: 0; top: 4px; }
+.kartica-telo { border: 1px solid var(--ivica); border-radius: 8px; overflow: hidden; }
+.kartica.aktivna .kartica-telo { border-color: var(--plava); box-shadow: 0 0 0 1px var(--plava); }
+.kartica-izbor { width: 100%; border: 0; border-radius: 0; text-align: left; overflow-wrap: anywhere; }
+.kartica-izbor:focus-visible { outline-offset: -3px; }
+.kartica-izbor strong, .kartica-izbor span { display: block; }
+.kartica-izbor span { color: var(--tiho); font-size: .9rem; }
+.kartica-akcije { display: flex; border-top: 1px solid var(--ivica); }
+.kartica-akcije button { flex: 1; border: 0; border-radius: 0; font-size: .9rem; }
+.kartica-akcije button:focus-visible { outline-offset: -3px; }
+.kartica-akcije .obrisi { color: var(--greska); border-left: 1px solid var(--ivica); }
+
+/* Prognoza */
+.prognoza { min-width: 0; scroll-margin-top: 8px; }
+.prognoza:focus { outline: none; }
+.dani {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
+}
+.dan { border: 1px solid var(--ivica); border-radius: 8px; padding: 12px; }
+.dan h3 { font-size: .95rem; white-space: pre-line; }
+.dan .ikonica { font-size: 2.2rem; line-height: 1.3; }
+.dan .temperatura { font-size: 1.2rem; font-weight: 700; margin: 4px 0; }
+.dan .temperatura span { color: var(--tiho); font-weight: 400; }
+.dan .detalj { font-size: .9rem; color: var(--tiho); }
+.dan.bez { background: #f4f7f8; border-style: dashed; grid-column: 1 / -1; }
+
+/* Mapa */
+.marker-okvir { background: none; border: 0; }
+.marker-okvir .broj { border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .5); }
+.marker-okvir.aktivan .broj { background: var(--plava-tamna); transform: scale(1.2); }
+
+.podnozje { padding: 8px 16px 24px; text-align: center; color: var(--tiho); font-size: .9rem; }
+
+@media (min-width: 900px) {
+  .zaglavlje { padding: 16px 24px; }
+  .raspored {
+    grid-template-columns: 380px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding: 20px 24px;
+  }
+  .bocno { grid-column: 1; grid-row: 1 / 3; }
+  .mapa-okvir { grid-column: 2; grid-row: 1; }
+  .prognoza { grid-column: 2; grid-row: 2; align-self: start; }
+  #mapa { height: 56vh; min-height: 380px; }
+  .dan .opis { min-height: 3em; }
+}

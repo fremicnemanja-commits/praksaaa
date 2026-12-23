@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinacije na mapi</title>
+  <meta name="description" content="Plan putovanja na mapi sa vremenskom prognozom za dane boravka.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23c2410c'/><circle cx='16' cy='16' r='5' fill='white'/></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="zaglavlje">
+    <h1>Destinacije na mapi</h1>
+    <p>Vremenska prognoza za dane putovanja</p>
+  </header>
+
+  <main class="raspored">
+    <div class="mapa-okvir">
+      <div id="mapa" role="region" aria-label="Mapa destinacija"></div>
+      <p id="mapa-poruka" class="poruka greska" role="alert" hidden></p>
+    </div>
+
+    <div class="bocno">
+      <section class="panel" id="panel-unos" aria-labelledby="naslov-unosa">
+        <h2 id="naslov-unosa">Nova destinacija</h2>
+
+        <form id="forma-pretraga" role="search">
+          <label for="upit">Mesto</label>
+          <div class="red">
+            <input id="upit" type="search" placeholder="npr. Budimpešta" autocomplete="off" maxlength="200">
+            <button id="dugme-pretraga" type="submit" class="glavno">Pretraži</button>
+          </div>
+        </form>
+        <div id="pretraga-poruka" aria-live="polite"></div>
+        <ul id="rezultati" class="rezultati" aria-label="Rezultati pretrage"></ul>
+
+        <form id="forma-boravak" novalidate>
+          <p id="izabrano" class="izabrano" hidden></p>
+          <div class="datumi">
+            <div>
+              <label for="dolazak">Datum dolaska</label>
+              <input id="dolazak" type="date">
+            </div>
+            <div>
+              <label for="odlazak">Datum odlaska</label>
+              <input id="odlazak" type="date">
+            </div>
+          </div>
+          <div id="forma-poruka" aria-live="polite"></div>
+          <div class="red">
+            <button id="dugme-sacuvaj" type="submit" class="glavno">Dodaj destinaciju</button>
+            <button id="dugme-otkazi" type="button" hidden>Otkaži</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="naslov-liste">
+        <h2 id="naslov-liste">Plan putovanja</h2>
+        <p id="lista-prazna" class="tiho">Još nema destinacija. Pretraži mesto i dodaj prvu.</p>
+        <ol id="lista" class="lista"></ol>
+      </section>
+    </div>
+
+    <section class="panel prognoza" id="prognoza" aria-labelledby="naslov-prognoze" tabindex="-1">
+      <h2 id="naslov-prognoze">Prognoza</h2>
+      <div id="prognoza-sadrzaj" aria-live="polite">
+        <p class="tiho">Izaberi destinaciju na mapi ili u listi da vidiš prognozu.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="podnozje">
+    Mapa i pretraga:
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    (Nominatim).
+    Vremenska prognoza:
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/wmo.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
